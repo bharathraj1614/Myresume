@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharathraj B - Software Developer / QA Engineer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base Styles --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        
+        /* --- Theme Colors --- */
+        :root {
+            /* Dark Mode (Default) */
+            --bg-color: #0c0a13;
+            --text-color: #e2e8f0; /* slate-200 */
+            --header-text: #ffffff;
+            --accent-color: #38bdf8; /* sky-400 */
+            --card-bg: rgba(23, 23, 33, 0.6); /* Almost black with glass */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --light-text-color: #e2e8f0; /* For dark cards */
+        }
+
+        html.light {
+            /* Light "Decent" Mode */
+            --bg-color: #f8fafc; /* slate-50 */
+            --text-color: #475569; /* slate-600 */
+            --header-text: #0f172a; /* slate-900 */
+            --accent-color: #0ea5e9; /* sky-500 */
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0; /* slate-200 */
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --light-text-color: #475569; /* Use standard text color in light mode */
+        }
+        
+        /* Apply theme variables */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        .section-header {
+            color: var(--header-text);
+        }
+        .accent-text {
+            color: var(--accent-color);
+        }
+        .header-text {
+            color: var(--header-text);
+        }
+        .light-text {
+            color: var(--light-text-color);
+        }
+
+
+        /* --- Card Styles (Dark vs Light) --- */
+        .card {
+            transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+            border-radius: 1.5rem; /* rounded-3xl */
+        }
+
+        /* Dark Mode: Glassmorphism */
+        html:not(.light) .card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+        }
+        
+        /* Light Mode: Clean White Cards */
+        html.light .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            color: var(--text-color); /* Use default text color */
+        }
+        
+        /* Light mode text overrides */
+        html.light .card .header-text,
+        html.light .card h3,
+        html.light .card h4 {
+            color: var(--header-text);
+        }
+        
+        html.light .card .light-text {
+             color: var(--text-color);
+        }
+        
+        html.light .card-nav {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        html.light .card-nav .header-text,
+        html.light .card-nav a {
+            color: var(--header-text);
+        }
+        html.light .card-nav a:hover {
+            color: var(--accent-color);
+        }
+        html.light .card-nav #theme-toggle,
+        html.light .card-nav #theme-toggle-mobile,
+        html.light .card-nav #mobile-menu-btn .header-text {
+            color: var(--header-text);
+            focus:ring-sky-500;
+        }
+
+        html.light .card-proj .tech-badge { 
+            background-color: rgba(14, 165, 233, 0.1); 
+            color: var(--accent-color);
+        }
+        html.light .card-proj a {
+             color: var(--accent-color);
+             font-weight: 700;
+        }
+        
+        html.light .card-edu {
+            background-color: var(--bg-color); /* Match page bg */
+            box-shadow: none;
+        }
+        html.light .card-edu-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- Parallax & Hero Background --- */
+        .parallax-section {
+            min-height: 400px;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        .parallax-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-color);
+            opacity: 0.6;
+            transition: background-color 0.4s ease;
+        }
+        html.light .parallax-overlay {
+            opacity: 0.2;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px) brightness(0.4);
+            transform: scale(1.1);
+            z-index: 1;
+        }
+
+        /* --- Scroll Animations --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Custom Cursor --- */
+        body {
+            cursor: none;
+            /* Hide default cursor for the whole body */
+        }
+        a, button, [role="button"], input[type="submit"], input[type="button"], label[for] {
+            cursor: none !important; 
+            /* Force hide on interactive elements */
+        }
+        .custom-cursor-dot {
+            position: fixed;
+            top: -10px;
+            left: -10px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            z-index: 10001;
+            pointer-events: none;
+            transition: transform 0.05s linear, background-color 0.4s ease;
+        }
+        .custom-cursor-outline {
+            position: fixed;
+            top: -20px;
+            left: -20px;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            z-index: 10000;
+            pointer-events: none;
+            transition: transform 0.15s linear, width 0.3s ease, height 0.3s ease, border-color 0.4s ease;
+        }
+        body.cursor-grow .custom-cursor-outline {
+            width: 50px;
+            height: 50px;
+        }
+        
+        /* --- Mobile Menu --- */
+        #mobile-menu-overlay {
+            z-index: 100;
+        }
+        html.light #mobile-menu-overlay {
+            background-color: rgba(248, 250, 252, 0.95); /* slate-50/95 */
+            color: var(--header-text);
+        }
+        
+        /* --- Back to Top Button --- */
+        #back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.4s ease;
+            z-index: 50;
+            transform: translateY(100px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        #back-to-top.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Misc Helper Classes --- */
+        .section-header {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 800; /* font-extrabold */
+            margin-bottom: 3rem; /* mb-12 */
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px; /* rounded-full */
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 600; /* font-semibold */
+            margin: 0.25rem;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        .link-arrow::after {
+            content: ' →';
+            transition: transform 0.2s ease-out;
+            display: inline-block;
+        }
+        .link-arrow:hover::after {
+            transform: translateX(4px);
+        }
+        
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="w-full">
+
+    <!-- Custom Cursor Elements -->
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-outline"></div>
+
+    <!-- --- Header / Navigation --- -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl">
+        <nav class="card card-nav flex items-center justify-between p-4 rounded-2xl">
+            <a href="#hero" class="text-xl font-bold header-text">Bharathraj B</a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#skills" class="font-semibold transition-colors hover:text-sky-400">Skills</a>
+                <a href="#experience" class="font-semibold transition-colors hover:text-sky-400">Experience</a>
+                <a href="#projects" class="font-semibold transition-colors hover:text-sky-400">Projects</a>
+                <a href="#contact" class="font-semibold transition-colors hover:text-sky-400">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle light/dark theme" class="ml-4 p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-400">
+                    <!-- Icons will be injected by JS -->
+                </button>
+            </div>
+            
+            <!-- Mobile Nav Button -->
+            <div class="md:hidden flex items-center">
+                <button id="theme-toggle-mobile" aria-label="Toggle light/dark theme" class="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-400">
+                    <!-- Icons will be injected by JS -->
+                </button>
+                <button id="mobile-menu-btn" aria-label="Open menu" class="p-2 ml-2">
+                    <svg class="w-6 h-6 header-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-gray-900/95 backdrop-blur-sm z-100 flex-col items-center justify-center space-y-8 text-3xl font-bold text-gray-200 hidden">
+        <button id="mobile-menu-close-btn" aria-label="Close menu" class="absolute top-8 right-8 p-2">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+
+    <!-- --- Hero Section --- -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-20 text-center relative overflow-hidden">
+        <div classs="absolute inset-0 z-0"></div>
+        
+        <div class="z-10">
+            <h1 class="animate-on-scroll fade-in-up text-5xl md:text-7xl font-black tracking-tight text-white mb-4" style="transition-delay: 100ms;">
+                BHARATHRAJ B
+            </h1>
+            <h2 class="animate-on-scroll fade-in-up text-2xl md:text-3xl font-semibold text-sky-400 mb-8" style="transition-delay: 300ms;">
+                Software Developer / QA Engineer
+            </h2>
+            <p class="animate-on-scroll fade-in-up max-w-3xl mx-auto text-lg md:text-xl text-gray-300 mb-12" style="transition-delay: 500ms;">
+                Detail-oriented Software Developer with 2+ years in the full SDLC. I build and test scalable web applications, driven by a passion for automation and AI. I thrive in Agile teams and am committed to delivering high-quality, production-grade solutions.
+            </p>
+            
+            <!-- Social Links with Icons -->
+            <div class="animate-on-scroll fade-in-up flex justify-center space-x-6" style="transition-delay: 700ms;">
+                <a href="https://github.com/bharathraj1614" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-sky-400 transition-colors" aria-label="GitHub">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/bharathraj-b-b53051217/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-sky-400 transition-colors" aria-label="LinkedIn">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                </a>
+                <a href="mailto:bharathraj1614@gmail.com" class="text-gray-300 hover:text-sky-400 transition-colors" aria-label="Email">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- --- Parallax Section 1 --- -->
+    <section class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=2070&q=80');">
+        <div class="parallax-overlay"></div>
+    </section>
+
+    <!-- --- Skills Section --- -->
+    <section id="skills" class="py-24 px-6 container mx-auto max-w-6xl">
+        <h2 class="section-header text-center">My (Ever-Growing) Toolbox</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Skill Card: Languages -->
+            <div class="animate-on-scroll fade-in-up card p-8">
+                <h3 class="text-2xl font-bold mb-4">Languages</h3>
+                <p class="light-text">JavaScript (ES6+), Python, SQL, NoSQL</p>
+            </div>
+            <!-- Skill Card: Frameworks -->
+            <div class="animate-on-scroll fade-in-up card p-8" style="transition-delay: 150ms;">
+                <h3 class="text-2xl font-bold mb-4">Frameworks & Libraries</h3>
+                <p class="light-text">React.js (Redux, Hooks, React-router, Context API), Node.js, Express.js, Tailwind CSS</p>
+            </div>
+            <!-- Skill Card: Databases -->
+            <div class="animate-on-scroll fade-in-up card p-8" style="transition-delay: 300ms;">
+                <h3 class="text-2xl font-bold mb-4">Databases</h3>
+                <p class="light-text">MongoDB, PostgreSQL</p>
+            </div>
+            <!-- Skill Card: Tools & DevOps -->
+            <div class="animate-on-scroll fade-in-up card p-8" style="transition-delay: 450ms;">
+                <h3 class="text-2xl font-bold mb-4">Tools & DevOps</h3>
+                <p class="light-text">Git, GitHub, Vite, Webpack, Babel</p>
+            </div>
+            <!-- Skill Card: Testing & QA -->
+            <div class="animate-on-scroll fade-in-up card p-8" style="transition-delay: 600ms;">
+                <h3 class="text-2xl font-bold mb-4">Testing & QA (My Calling)</h3>
+                <p class="light-text">I enjoy finding creative ways to break things. Professionally.<br>(Manual, Regression, Bug Tracking, Test Cases, UI/UX, API)</p>
+            </div>
+            
+            <!-- Skill Card: Superpowers -->
+            <div class="animate-on-scroll fade-in-up card p-8" style="transition-delay: 750ms;">
+                <h3 class="text-2xl font-bold mb-4">My Superpowers</h3>
+                <p class="light-text space-y-3">
+                    <strong>Rapid Learning:</strong> My toolbox is never full. I pick up new tech faster than you can say 'compile'.
+                    <br>
+                    <strong>Passion:</strong> I'm genuinely driven by automation, AI, and finding clever ways to break... and then build... better systems.
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- --- Parallax Section 2 --- -->
+    <section class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2070&q=80');">
+        <div class="parallax-overlay"></div>
+    </section>
+
+    <!-- --- Experience Section --- -->
+    <section id="experience" class="py-24 px-6 container mx-auto max-w-5xl">
+        <h2 class="section-header text-center">Where I've Been</h2>
+        
+        <!-- Timeline Container -->
+        <div class="relative">
+            <!-- Timeline Line -->
+            <div classsection-header
+                <div class="absolute left-4 md:left-1/2 top-0 h-full w-1 rounded-full -translate-x-1/2" style="background-color: var(--card-border);"></div>
+            </div>
+            
+            <!-- Job 1: Straive -->
+            <div class="relative mb-16 flex md:items-center">
+                <div class="hidden md:block w-1/2 pr-12">
+                    <h3 class="text-2xl font-bold text-right header-text">Straive</h3>
+                    <p class="text-lg text-right accent-text">Mar 2025 - Present</p>
+                </div>
+                <div class="hidden md:block absolute left-1/2 -translate-x-1/2">
+                    <div class="w-5 h-5 bg-sky-400 rounded-full border-4" style="border-color: var(--bg-color);"></div>
+                </div>
+                <div class="md:hidden absolute -left-0.5">
+                    <div class="w-5 h-5 bg-sky-400 rounded-full border-4" style="border-color: var(--bg-color);"></div>
+                </div>
+                <div class="w-full md:w-1/2 md:pl-12">
+                    <div class="animate-on-scroll fade-in-up card p-8 ml-8 md:ml-0">
+                        <div class="md:hidden mb-4">
+                            <h3 class="text-2xl font-bold">Straive</h3>
+                            <p class="text-lg accent-text">Mar 2025 - Present</p>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 header-text">Junior Software Developer / QA Engineer</h4>
+                        <ul class="list-disc list-inside space-y-3 light-text">
+                            <li>Actively contributing to a large-scale, web-based journal/book editing application built on React.</li>
+                            <li>Implementing and testing complex features like track changes and real-time collaboration using WebSockets.</li>
+                            <li>Performing comprehensive manual and regression testing to identify, track, and resolve bugs.</li>
+                            <li>Developing and executing detailed test cases to ensure application quality and stability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job 2: LTIMindtree -->
+            <div class="relative mb-16 flex md:items-center">
+                <div class="hidden md:block w-1/2 pr-12 text-right">
+                    <h3 class="text-2xl font-bold header-text">LTIMindtree</h3>
+                    <p class="text-lg accent-text">Oct 2023 - Mar 2025</p>
+                </div>
+                <div class="hidden md:block absolute left-1/2 -translate-x-1/2">
+                    <div class="w-5 h-5 bg-sky-400 rounded-full border-4" style="border-color: var(--bg-color);"></div>
+                </div>
+                <div class="md:hidden absolute -left-0.5">
+                    <div class="w-5 h-5 bg-sky-400 rounded-full border-4" style="border-color: var(--bg-color);"></div>
+                </div>
+                <div class="w-full md:w-1/2 md:pl-12">
+                    <div class="animate-on-scroll fade-in-up card p-8 ml-8 md:ml-0">
+                        <div class="md:hidden mb-4">
+                           <h3 class="text-2xl font-bold">LTIMindtree</h3>
+                            <p class="text-lg accent-text">Oct 2023 - Mar 2025</p>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-4 header-text">Engineer</h4>
+                        <ul class="list-disc list-inside space-y-3 light-text">
+                            <li>Collaborated with cross-functional teams to build internal tooling and automation scripts using Python and JavaScript.</li>
+                            <li>Developed and maintained internal dashboards and front-end components for support workflows.</li>
+                            <li>Independently led end-to-end development of automation solutions, reducing manual effort by 60%.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- --- Parallax Section 3 --- -->
+    <section class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=2070&q=80');">
+        <div class="parallax-overlay"></div>
+    </section>
+
+    <!-- --- Projects Section --- -->
+    <section id="projects" class="py-24 px-6 container mx-auto max-w-6xl">
+        <h2 class="section-header text-center">Things I've Built (For Fun)</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Project 1: World-Wise -->
+            <div class="animate-on-scroll fade-in-up card card-proj p-8">
+                <h3 class="text-2xl font-bold mb-4">World-Wise - Travel Tracker</h3>
+                <p class="mb-6 light-text">An interactive travel app where users pin visited cities on a map, add notes, and track trip history. Features lazy loading for a ~30% faster load time.</p>
+                <div class="mb-6">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">Context API</span>
+                    <span class="tech-badge">Leaflet.js</span>
+                    <span class="tech-badge">Vite</span>
+                    <span class="tech-badge">React Router</span>
+                </div>
+                <a href="https://github.com/bharathraj1614/WorldWise" target="_blank" rel="noopener noreferrer" class="font-bold accent-text link-arrow">
+                    View on GitHub
+                </a>
+            </div>
+
+            <!-- Project 2: Auth & Security App -->
+            <div class="animate-on-scroll fade-in-up card card-proj p-8" style="transition-delay: 150ms;">
+                <h3 class="text-2xl font-bold mb-4">Authentication & Security App</h3>
+                <p class="mb-6 light-text">A secure full-stack authentication system with access control (RBAC), JWT token-based sessions (with refresh), and Bcrypt password hashing.</p>
+                <div class="mb-6">
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">Express</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">JWT</span>
+                    <span class="tech-badge">Bcrypt</span>
+                </div>
+                <a href="https://github.com/bharathraj1614/authnication-and-security" target="_blank" rel="noopener noreferrer" class="font-bold accent-text link-arrow">
+                    View on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Education & Certs --- -->
+    <section id="education" class="py-24 px-6 card-edu">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="section-header text-center">Education & Certifications</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Education -->
+                <div class="animate-on-scroll fade-in-up card card-edu-item p-8">
+                    <h3 class="text-2xl font-bold mb-4">Bachelor of Computer Applications (BCA)</h3>
+                    <p class="text-lg font-semibold light-text">Muthayammal College of Arts and Science</p>
+                    <p class="italic mb-4 light-text">Periyar University (Graduated: 2023)</p>
+                    <p class="text-2xl font-bold light-text">Percentage: 81%</p>
+                </div>
+
+                <!-- Certs -->
+                <div class="animate-on-scroll fade-in-up card card-edu-item p-8" style="transition-delay: 150ms;">
+                    <h3 class="text-2xl font-bold mb-4">Key Certifications</h3>
+                    <ul class="list-disc list-inside space-y-2 light-text">
+                        <li>Best Transformed Personality Award at LTIMindtree</li>
+                        <li>LTIMindtree - Windows, Networks, PowerShell, Azure</li>
+                        <li>TCS ION Career Edge - Young Professional</li>
+                        <li>Full Stack Web Development (MERN Stack)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Footer / Contact --- -->
+    <footer id="contact" class="py-20 px-6 text-center" style="background-color: var(--bg-color); transition: background-color 0.4s ease;">
+        <h2 class="text-3xl md:text-4xl font-black header-text mb-6">Get In Touch</h2>
+        <p class="text-lg md:text-xl max-w-xl mx-auto mb-10">
+            I'm always open to new opportunities and collaborations. Feel free to reach out!
+        </p>
+        <a href="mailto:bharathraj1614@gmail.com"
+           class="inline-block bg-sky-500 text-white text-lg font-bold py-4 px-10 rounded-full transition-all duration-300 hover:bg-sky-400 hover:shadow-lg hover:-translate-y-1">
+            Say Hello
+        </a>
+        <div class="mt-16 text-sm" style="color: #64748b;">
+            Built with <span style="color: #ef4444;">❤️</span>, Tailwind CSS, and a whole lot of coffee.
+        </div>
+    </footer>
+
+    <!-- --- Back to Top Button --- -->
+    <a href="#hero" id="back-to-top" class="is-visible:opacity-100" aria-label="Back to top">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </a>
+
+    <!-- --- JavaScript for Animations & Interactions --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 0. Theme Toggle ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
+            const sunIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>`;
+            const moonIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>`;
+            
+            // Apply saved theme on load
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'light') {
+                document.documentElement.classList.add('light');
+                themeToggleBtn.innerHTML = moonIcon;
+                themeToggleBtnMobile.innerHTML = moonIcon;
+            } else {
+                document.documentElement.classList.remove('light');
+                themeToggleBtn.innerHTML = sunIcon;
+                themeToggleBtnMobile.innerHTML = sunIcon;
+            }
+            
+            const toggleTheme = () => {
+                const html = document.documentElement;
+                if (html.classList.contains('light')) {
+                    html.classList.remove('light');
+                    themeToggleBtn.innerHTML = sunIcon;
+                    themeToggleBtnMobile.innerHTML = sunIcon;
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    html.classList.add('light');
+                    themeToggleBtn.innerHTML = moonIcon;
+                    themeToggleBtnMobile.innerHTML = moonIcon;
+                    localStorage.setItem('theme', 'light');
+                }
+            };
+            
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            themeToggleBtnMobile.addEventListener('click', toggleTheme);
+            
+            // --- 1. Scroll-based Animations ---
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            if (animatedElements.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        } else {
+                            // Optional: remove to keep animations triggered once
+                            // entry.target.classList.remove('is-visible');
+                        }
+                    });
+                }, { threshold: 0.1 });
+                animatedElements.forEach(el => observer.observe(el));
+            }
+
+            // --- 2. Custom Cursor Logic ---
+            const cursorDot = document.querySelector('.custom-cursor-dot');
+            const cursorOutline = document.querySelector('.custom-cursor-outline');
+            const cursorWrapper = document.body;
+
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                cursorDot.style.transform = `translate(${posX}px, ${posY}px)`;
+                cursorOutline.style.transform = `translate(${posX}px, ${posY}px)`;
+            });
+            
+            // Add hover effect for links and buttons
+            const interactiveElements = document.querySelectorAll('a, button, [role="button"]');
+            interactiveElements.forEach((el) => {
+                el.addEventListener('mouseover', () => {
+                    cursorWrapper.classList.add('cursor-grow');
+                });
+                el.addEventListener('mouseout', () => {
+                    cursorWrapper.classList.remove('cursor-grow');
+                });
+            });
+
+            // --- 3. Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('mobile-menu-close-btn');
+            const menuOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (menuBtn && menuOverlay && closeBtn) {
+                menuBtn.addEventListener('click', () => {
+                    menuOverlay.classList.remove('hidden');
+                    menuOverlay.classList.add('flex');
+                });
+                
+                closeBtn.addEventListener('click', () => {
+                    menuOverlay.classList.add('hidden');
+                    menuOverlay.classList.remove('flex');
+                });
+                
+                // Close menu when a link is clicked
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        menuOverlay.classList.add('hidden');
+                        menuOverlay.classList.remove('flex');
+                    });
+                });
+            }
+            
+            // --- 4. Back to Top Button Visibility ---
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.add('is-visible');
+                    } else {
+                        backToTopBtn.classList.remove('is-visible');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
